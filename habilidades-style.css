@@ -1,0 +1,199 @@
+:root {
+    --primary: #00d2ff;
+    --dark: #050a14; /* Azul muy oscuro para que combine con tu página de perfil */
+    --card-bg: rgba(255, 255, 255, 0.03);
+    --text: #d1d9e6;
+    --font-titles: 'Montserrat', sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--dark);
+    color: var(--text);
+    /* Cambiamos a column para que el contenido fluya hacia abajo */
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    min-height: 100vh;
+    background-image: radial-gradient(circle at center, #0f1c36 0%, #050a14 100%);
+}
+
+.skills-wrapper {
+    width: 90%;
+    max-width: 1100px;
+    padding: 80px 0; /* Más espacio arriba y abajo */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* --- ENCABEZADO (Título y Descripción arriba) --- */
+.header-section {
+    text-align: center;
+    margin-bottom: 60px; /* Espacio para que las tarjetas queden debajo */
+    width: 100%;
+}
+
+.title { 
+    font-family: var(--font-titles);
+    font-size: 3rem; 
+    margin-bottom: 15px;
+    color: #ffffff;
+}
+
+.cyan { 
+    color: var(--primary); 
+    text-shadow: 0 0 15px rgba(0, 210, 255, 0.5); 
+}
+
+.bio-text {
+    max-width: 700px;
+    margin: 0 auto;
+    color: #94a3b8;
+    line-height: 1.6;
+}
+
+/* --- CUADRÍCULA DE TARJETAS (Debajo de todo) --- */
+.skills-grid {
+    display: grid;
+    /* Crea 4 columnas en pantallas grandes, 2 en medianas y 1 en móviles */
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    width: 100%;
+}
+
+/* --- DISEÑO DE TARJETA --- */
+.skill-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 40px 25px;
+    border-radius: 16px;
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+}
+
+.skill-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--primary);
+    background: rgba(0, 210, 255, 0.08);
+    box-shadow: 0 10px 30px rgba(0, 210, 255, 0.2);
+}
+
+/* --- ICONOS Y CONTENIDO --- */
+.icon-box {
+    font-size: 3.5rem;
+    color: var(--primary);
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 10px rgba(0, 210, 255, 0.3));
+}
+
+.skill-card h3 {
+    margin: 10px 0;
+    font-size: 1.4rem;
+    color: #ffffff;
+}
+
+.skill-card p {
+    font-size: 0.9rem;
+    color: #94a3b8;
+    line-height: 1.5;
+}
+
+/* --- ETIQUETAS (TAGS) --- */
+.tags {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.tags span {
+    font-size: 0.7rem;
+    background: rgba(0, 210, 255, 0.1);
+    padding: 4px 10px;
+    border-radius: 4px;
+    color: var(--primary);
+    border: 1px solid rgba(0, 210, 255, 0.2);
+    font-family: 'Roboto Mono', monospace;
+}
+
+/* --- BOTÓN VOLVER (ESTILO TECH) --- */
+.nav-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start; /* Alineado a la izquierda */
+    margin-bottom: 20px;
+}
+
+.back-btn-tech {
+    position: relative;
+    padding: 10px 20px;
+    background: transparent;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.75rem;
+    border: 1px solid var(--primary);
+    clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);
+    transition: 0.3s;
+}
+
+.back-btn-tech:hover {
+    background: rgba(0, 210, 255, 0.2);
+    box-shadow: 0 0 15px var(--primary);
+    color: #fff;
+}
+/* Estilo Ruleta Informática para Títulos */
+.cyan {
+    /* Definimos los colores brillantes y oscuros que pediste */
+    background: linear-gradient(
+        to right, 
+        #00d2ff, /* Cian */
+        #ff0000, /* Rojo */
+        #ffff00, /* Amarillo */
+        #8800ff, /* Morado */
+        #00ff00, /* Verde */
+        #00d2ff  /* Volvemos al Cian para cerrar el ciclo */
+    );
+    
+    /* Hacemos que el fondo solo pinte las letras */
+    -webkit-background-clip: text;
+    background-clip: text;
+    
+    /* El color del texto debe ser transparente para ver el fondo */
+    color: transparent;
+    
+    /* Tamaño del fondo: lo hacemos muy grande para que se desplace */
+    background-size: 300% auto;
+    
+    /* Sombra de neón sutil para resaltar el estilo tech */
+    filter: drop-shadow(0 0 5px rgba(0, 210, 255, 0.3));
+    
+    /* Activamos la animación */
+    animation: roulette-logic 3s linear infinite;
+    
+    font-weight: bold;
+}
+
+/* Animación que mueve el degradado de derecha a izquierda */
+@keyframes roulette-logic {
+    0% {
+        background-position: 0% center;
+    }
+    100% {
+        background-position: 300% center;
+    }
+}
+
+/* Efecto extra: Cuando pases el mouse, que la "ruleta" vaya más rápido */
+.skill-card:hover .cyan,
+.header-section:hover .cyan {
+    animation-duration: 1s;
+    filter: drop-shadow(0 0 10px rgba(0, 210, 255, 0.6));
+}

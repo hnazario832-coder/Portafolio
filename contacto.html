@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto | Nazario Hernandez</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="contacto-style.css">
+</head>
+<body>
+
+    <div class="tech-bg"></div>
+
+    <div class="main-container">
+        <div class="nav-wrapper">
+            <a href="index.html" class="back-btn-tech" id="audio-btn">
+                <span class="btn-glitch-layers">
+                    <i class="fas fa-microchip"></i> 
+                    <span class="text-btn">INICIO</span>
+                </span>
+                <div class="btn-glow-visual"></div>
+            </a>
+        </div>
+
+        <div class="circuit-panel">
+            <div class="contact-header">
+                <h1>CANALES DE <span class="neon-text">CONTACTO</span></h1>
+                <p>Enlace directo con el administrador del sistema</p>
+            </div>
+
+            <div class="contact-grid">
+                <a href="https://wa.me/4821024682" target="_blank" class="contact-card whatsapp">
+                    <div class="icon-wrapper">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <div class="card-info">
+                        <h3>WhatsApp</h3>
+                        <span>ENLACE INMEDIATO</span>
+                    </div>
+                </a>
+
+                <a href="mailto:hernandezhernandeznazario874@gmail.com" class="contact-card email">
+                    <div class="icon-wrapper">
+                        <i class="far fa-envelope"></i>
+                    </div>
+                    <div class="card-info">
+                        <h3>Correo</h3>
+                        <span>CONSULTA FORMAL</span>
+                    </div>
+                </a>
+
+                <a href="https://facebook.com/Nazy Hernandez" target="_blank" class="contact-card facebook">
+                    <div class="icon-wrapper">
+                        <i class="fab fa-facebook-f"></i>
+                    </div>
+                    <div class="card-info">
+                        <h3>Facebook</h3>
+                        <span>PERFIL SOCIAL</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <footer class="footer-note">
+            <p>© 2026 Nazario Hernandez Hernandez | San Luis Potosí</p>
+        </footer>
+    </div>
+
+    <audio id="click-sound" src="https://www.soundjay.com/buttons/sounds/button-21.mp3" preload="auto"></audio>
+
+    <script>
+        const btn = document.getElementById('audio-btn');
+        const sound = document.getElementById('click-sound');
+        btn.addEventListener('click', function(e) {
+            sound.play();
+            e.preventDefault();
+            setTimeout(() => { window.location.href = this.href; }, 250);
+        });
+    </script>
+</body>
+</html>

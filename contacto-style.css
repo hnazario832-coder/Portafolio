@@ -1,0 +1,177 @@
+:root {
+    --neon-blue: #00d2ff;
+    --whatsapp-green: #25d366;
+    --email-red: #ea4335;
+    --fb-blue: #1877f2;
+    --dark-bg: #05070a;
+}
+
+body {
+    margin: 0;
+    overflow-x: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--dark-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Fondo tecnológico de red */
+.tech-bg {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: 
+        linear-gradient(rgba(5, 7, 10, 0.8), rgba(5, 7, 10, 0.8)),
+        url('https://images.unsplash.com/photo-1510511459019-5dee9954889c?auto=format&fit=crop&q=80&w=2070');
+    background-size: cover;
+    z-index: -1;
+}
+
+.main-container {
+    width: 90%;
+    max-width: 900px;
+    padding: 20px;
+}
+
+/* Panel de Circuito Decorativo */
+.circuit-panel {
+    background: rgba(255, 255, 255, 0.03);
+    border: 2px solid var(--neon-blue);
+    padding: 60px 40px;
+    border-radius: 20px;
+    position: relative;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 30px rgba(0, 210, 255, 0.2);
+    /* Esquinas decorativas de circuito */
+    clip-path: polygon(
+        0% 15%, 5% 0%, 95% 0%, 100% 15%, 
+        100% 85%, 95% 100%, 5% 100%, 0% 85%
+    );
+}
+
+.contact-header h1 {
+    color: white;
+    font-size: 2.2rem;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+}
+
+.neon-text {
+    color: var(--neon-blue);
+    text-shadow: 0 0 15px var(--neon-blue);
+}
+
+.contact-header p {
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 40px;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+}
+
+/* Rejilla y Iconos Grandes */
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+}
+
+.contact-card {
+    text-decoration: none;
+    color: white;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    transition: all 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.icon-wrapper {
+    font-size: 4.5rem; /* Iconos Extra Grandes */
+    margin-bottom: 20px;
+    color: rgba(255, 255, 255, 0.8);
+    transition: all 0.4s ease;
+}
+
+.card-info h3 { margin: 0; font-size: 1.3rem; }
+.card-info span { font-size: 0.7rem; opacity: 0.5; letter-spacing: 1px; }
+
+/* Efectos HOVER únicos */
+.whatsapp:hover { 
+    background: rgba(37, 211, 102, 0.1); 
+    border-color: var(--whatsapp-green);
+    box-shadow: 0 0 25px var(--whatsapp-green);
+}
+.whatsapp:hover .icon-wrapper { color: var(--whatsapp-green); transform: scale(1.1) rotate(5deg); }
+
+.email:hover { 
+    background: rgba(234, 67, 53, 0.1); 
+    border-color: var(--email-red);
+    box-shadow: 0 0 25px var(--email-red);
+}
+.email:hover .icon-wrapper { color: var(--email-red); transform: scale(1.1) translateY(-10px); }
+
+.facebook:hover { 
+    background: rgba(24, 119, 242, 0.1); 
+    border-color: var(--fb-blue);
+    box-shadow: 0 0 25px var(--fb-blue);
+}
+.facebook:hover .icon-wrapper { color: var(--fb-blue); transform: scale(1.1) rotate(-5deg); }
+
+/* Estilo Botón Volver (Mantenido y adaptado) */
+.back-btn-tech {
+    display: inline-flex;
+    padding: 10px 20px;
+    color: var(--neon-blue);
+    border: 1px solid var(--neon-blue);
+    text-decoration: none;
+    margin-bottom: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);
+}
+
+.footer-note { margin-top: 40px; color: rgba(255, 255, 255, 0.3); font-size: 0.8rem; }
+
+/* --- Nuevo Fondo Tecnológico de Circuito --- */
+.tech-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2; /* Va detrás de todo */
+    
+    /* Capa 1: Imagen de circuito de alta calidad (Nodos y Conexiones) */
+    background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=2070');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Parallax effect al hacer scroll */
+}
+
+/* Capa 2: Superposición de color para oscurecer y dar el tono neón */
+.tech-bg::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    /* Gradiente radial: Negro en los bordes, azul cian muy sutil en el centro */
+    background: 
+        radial-gradient(circle at 50% 50%, rgba(0, 210, 255, 0.15) 0%, rgba(5, 7, 10, 0.95) 100%);
+    z-index: -1;
+}
+
+/* Capa 3: Textura de rejilla cibernética (Opcional, para un look más "hacker") */
+.tech-bg::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 30px 30px;
+    z-index: 0;
+}
